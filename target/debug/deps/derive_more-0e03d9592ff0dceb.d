@@ -1,0 +1,9 @@
+/Users/ericortega/cloud_computing/TheCloudCollective/target/debug/deps/libderive_more-0e03d9592ff0dceb.rmeta: /Users/ericortega/.cargo/registry/src/index.crates.io-6f17d22bba15001f/derive_more-2.0.1/src/lib.rs /Users/ericortega/.cargo/registry/src/index.crates.io-6f17d22bba15001f/derive_more-2.0.1/src/as.rs /Users/ericortega/.cargo/registry/src/index.crates.io-6f17d22bba15001f/derive_more-2.0.1/src/vendor/mod.rs /Users/ericortega/.cargo/registry/src/index.crates.io-6f17d22bba15001f/derive_more-2.0.1/src/vendor/thiserror/mod.rs /Users/ericortega/.cargo/registry/src/index.crates.io-6f17d22bba15001f/derive_more-2.0.1/src/vendor/thiserror/aserror.rs
+
+/Users/ericortega/cloud_computing/TheCloudCollective/target/debug/deps/derive_more-0e03d9592ff0dceb.d: /Users/ericortega/.cargo/registry/src/index.crates.io-6f17d22bba15001f/derive_more-2.0.1/src/lib.rs /Users/ericortega/.cargo/registry/src/index.crates.io-6f17d22bba15001f/derive_more-2.0.1/src/as.rs /Users/ericortega/.cargo/registry/src/index.crates.io-6f17d22bba15001f/derive_more-2.0.1/src/vendor/mod.rs /Users/ericortega/.cargo/registry/src/index.crates.io-6f17d22bba15001f/derive_more-2.0.1/src/vendor/thiserror/mod.rs /Users/ericortega/.cargo/registry/src/index.crates.io-6f17d22bba15001f/derive_more-2.0.1/src/vendor/thiserror/aserror.rs
+
+/Users/ericortega/.cargo/registry/src/index.crates.io-6f17d22bba15001f/derive_more-2.0.1/src/lib.rs:
+/Users/ericortega/.cargo/registry/src/index.crates.io-6f17d22bba15001f/derive_more-2.0.1/src/as.rs:
+/Users/ericortega/.cargo/registry/src/index.crates.io-6f17d22bba15001f/derive_more-2.0.1/src/vendor/mod.rs:
+/Users/ericortega/.cargo/registry/src/index.crates.io-6f17d22bba15001f/derive_more-2.0.1/src/vendor/thiserror/mod.rs:
+/Users/ericortega/.cargo/registry/src/index.crates.io-6f17d22bba15001f/derive_more-2.0.1/src/vendor/thiserror/aserror.rs:

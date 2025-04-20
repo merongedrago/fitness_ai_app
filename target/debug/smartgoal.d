@@ -1,0 +1,1 @@
+/Users/ericortega/cloud_computing/TheCloudCollective/target/debug/smartgoal: /Users/ericortega/cloud_computing/TheCloudCollective/src/handlers.rs /Users/ericortega/cloud_computing/TheCloudCollective/src/main.rs /Users/ericortega/cloud_computing/TheCloudCollective/src/models.rs /Users/ericortega/cloud_computing/TheCloudCollective/src/routes.rs

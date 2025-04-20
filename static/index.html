@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FormulateFit – Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --text: #f2f2f2;
+      --card: #111;
+      --highlight: #facc15;
+      --link: #facc15;
+    }
+    body.light {
+      --bg: #f9fafc;
+      --text: #111;
+      --card: #fff;
+      --highlight: #154c79;
+      --link: #154c79;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+    header {
+      background-color: #000;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      color: #ffffff;
+      font-size: 1.5rem;
+    }
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+    nav a:hover {
+      color: var(--highlight);
+    }
+    .toggle {
+      background: var(--highlight);
+      color: #000;
+      padding: 0.5rem 1rem;
+      border: none;
+      margin-left: 1rem;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+    .hero h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      margin-top: 1rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .form-card {
+      background: var(--card);
+      padding: 2rem;
+      max-width: 600px;
+      margin: 2rem auto;
+      border-radius: 12px;
+    }
+    .form-card label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+    .form-card input,
+    .form-card select,
+    .form-card textarea {
+      width: 100%;
+      padding: 0.8rem;
+      margin-top: 0.5rem;
+      border: none;
+      border-radius: 6px;
+      background: #1c1c1c;
+      color: var(--text);
+    }
+    .form-card button {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: 1rem;
+      background-color: var(--highlight);
+      color: #000;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    footer {
+      background-color: #000;
+      color: #888;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏋️‍♂️ FormulateFit</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="contact.html">Contact</a>
+      <button class="toggle" onclick="toggleTheme()">Toggle Theme</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Formulate Your Fitness</h2>
+    <p>Create AI-personalized workout plans that adapt to your schedule, fitness level, and motivation style.</p>
+  </section>
+
+  <section class="form-card">
+    <form>
+      <label for="goal">Main Goal</label>
+      <select id="goal">
+        <option>Lose Weight</option>
+        <option>Build Strength</option>
+      </select>
+
+      <label for="level">Fitness Level</label>
+      <select id="level">
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+      </select>
+
+      <label for="days">Workout Days Per Week</label>
+      <input type="number" id="days" placeholder="e.g., 3">
+
+      <label for="types">Preferred Workout Types</label>
+      <select id="types" multiple>
+        <option>Cardio</option>
+        <option>Strength</option>
+        <option>Core</option>
+        <option>Yoga</option>
+        <option>HIIT</option>
+        <option>Pilates</option>
+      </select>
+
+      <label for="reminder">Reminder Time</label>
+      <input type="time" id="reminder">
+
+      <label for="notes">Personal Notes (optional)</label>
+      <textarea id="notes" placeholder="Any personal notes (injuries, equipment, preferences)..."></textarea>
+
+      <button type="submit">Generate My Plan</button>
+    </form>
+  </section>
+
+  <footer>
+    © 2025 FormulateFit. All rights reserved.
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle('light');
+    }
+  </script>
+</body>
+</html>
