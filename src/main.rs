@@ -4,6 +4,7 @@ use actix_web::{App, HttpServer};
 mod routes;
 mod handlers;
 mod models;
+mod llm; // <-- Added this line for your LLM logic
 
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {

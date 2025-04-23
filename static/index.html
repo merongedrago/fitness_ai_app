@@ -113,6 +113,14 @@
       font-size: 1rem;
       cursor: pointer;
     }
+    #plan-output {
+      background: var(--card);
+      padding: 2rem;
+      max-width: 600px;
+      margin: 2rem auto;
+      border-radius: 12px;
+      white-space: pre-wrap;
+    }
     footer {
       background-color: #000;
       color: #888;
@@ -177,6 +185,8 @@
     </form>
   </section>
 
+  <div id="plan-output"></div>
+
   <footer>
     © 2025 FormulateFit. All rights reserved.
   </footer>
@@ -185,6 +195,50 @@
     function toggleTheme() {
       document.body.classList.toggle('light');
     }
+
+    document.querySelector("form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const goal = document.getElementById("goal").value;
+      const level = document.getElementById("level").value;
+      const days = parseInt(document.getElementById("days").value);
+      const notes = document.getElementById("notes").value;
+
+      const payload = {
+        name: null,
+        current_weight: 0.0,
+        current_height: 0.0,
+        goal: goal,
+        fitness_level: level,
+        gym_access: true,
+        equipment: null,
+        diet_interest: false,
+        calorie_intake: null,
+        vegan: null,
+        workout_days: days,
+        target_date: null,
+        notes: notes || null
+      };
+
+      const output = document.getElementById("plan-output");
+      output.textContent = "⏳ Generating your plan...";
+
+      try {
+        const response = await fetch("/generate-plan", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        output.textContent = result.data;
+      } catch (err) {
+        output.textContent = "❌ Something went wrong. Please try again.";
+        console.error(err);
+      }
+    });
   </script>
 </body>
 </html>
