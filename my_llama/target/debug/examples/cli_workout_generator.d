@@ -1,1 +1,0 @@
-/Users/zacharyfennie/Desktop/TheCloudCollective/my_llama/target/debug/examples/cli_workout_generator: /Users/zacharyfennie/Desktop/TheCloudCollective/my_llama/examples/cli_workout_generator.rs /Users/zacharyfennie/Desktop/TheCloudCollective/my_llama/src/lib.rs

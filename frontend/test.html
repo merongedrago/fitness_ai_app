@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <title>Test Page</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        function go_to_main() {
+            location.href = "index.html";
+        };
+
+        async function request(endpoint) {
+            const text = document.getElementById('text').value;
+
+            document.getElementById('test_button').innerHTML = "Please wait ..."
+            document.getElementById('result').innerText = "";
+
+            name_of_user = text;
+            type_of_schedule = "";
+            main_goal="";
+            fitness_level = "";
+            workout_days = 3;
+            preferred_workout_types = "";
+            reminder_time=""; 
+            personal_notes = "";
+
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({name_of_user, type_of_schedule, main_goal, fitness_level, workout_days, preferred_workout_types, reminder_time, personal_notes})
+            });
+
+            const data = await response.json();
+
+            document.getElementById('result').innerHTML = data.result.replace("<td=", "<td>")  || 'Error: ' + JSON.stringify(data);
+            document.getElementById('test_button').innerHTML = "Test"
+
+        }
+    </script>
+</head>
+<body>
+    <h2>Testing</h2>
+    <div>
+        <input id="text" rows="4" placeholder="Enter your name..."></input>
+        <div style="margin-top:15px;">
+            <button id="test_button" onclick="request('/testing_api')">Test</button>
+        </div>
+    </div>
+    <div class="result-container">
+        <h3>Result:</h3>
+        <div id="result"></div>
+    </div>
+    <div style="margin-top:15px;">
+        <button onclick="go_to_main()">Go to Main</button>
+    </div>
+</body>
+</html>

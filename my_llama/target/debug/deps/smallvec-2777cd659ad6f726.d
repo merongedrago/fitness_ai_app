@@ -1,5 +1,0 @@
-/Users/zacharyfennie/Desktop/TheCloudCollective/myLlama/target/debug/deps/libsmallvec-2777cd659ad6f726.rmeta: /Users/zacharyfennie/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smallvec-1.15.0/src/lib.rs
-
-/Users/zacharyfennie/Desktop/TheCloudCollective/myLlama/target/debug/deps/smallvec-2777cd659ad6f726.d: /Users/zacharyfennie/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smallvec-1.15.0/src/lib.rs
-
-/Users/zacharyfennie/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/smallvec-1.15.0/src/lib.rs:
