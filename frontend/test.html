@@ -18,24 +18,24 @@
 
             name_of_user = text;
             type_of_schedule = "";
-            main_goal="";
-            fitness_level = "";
-            workout_days = 3;
-            preferred_workout_types = "";
+            main_goal="Losing Weight";
+            fitness_level = "Beginner";
+            workout_days = 5;
+            preferred_workout_types = "[Cardio, Core, thighs]";
             reminder_time=""; 
             personal_notes = "";
 
             const response = await fetch(endpoint, {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({name_of_user, type_of_schedule, main_goal, fitness_level, workout_days, preferred_workout_types, reminder_time, personal_notes})
+                body: JSON.stringify({type_of_schedule, main_goal, fitness_level, workout_days, preferred_workout_types, reminder_time, personal_notes,name_of_user})
             });
 
             const data = await response.json();
 
-            document.getElementById('result').innerHTML = data.result.replace("<td=", "<td>")  || 'Error: ' + JSON.stringify(data);
-            document.getElementById('test_button').innerHTML = "Test"
-
+            document.getElementById('result').innerHTML = data.result.replace(/<td=/g, "<td>")  || 'Error: ' + JSON.stringify(data);
+            document.getElementById('test_button').innerHTML = "Test";
+            // document.getElementById('raw_result').innerText = data.result.replace(/<td=/g, "<td>");
         }
     </script>
 </head>
@@ -54,5 +54,9 @@
     <div style="margin-top:15px;">
         <button onclick="go_to_main()">Go to Main</button>
     </div>
+    <!-- <div class="result-container">
+        <h3>Raw Result:</h3>
+        <div id="raw_result"></div>
+    </div> -->
 </body>
 </html>
