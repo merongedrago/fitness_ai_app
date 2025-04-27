@@ -1,18 +1,312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta charset="UTF-8">
-    <title>Main Page</title>
-    <link rel="stylesheet" href="styles.css">
-    <script>
-        function go_to_test() {
-            location.href = "test.html";
-        };
-    </script>
+  <meta charset="UTF-8">
+  <title>FormulateFit – Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --text: #f2f2f2;
+      --card: #111;
+      --highlight: #facc15;
+      --link: #facc15;
+    }
+    body.light {
+      --bg: #f9fafc;
+      --text: #111;
+      --card: #fff;
+      --highlight: #154c79;
+      --link: #154c79;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+    header {
+      background-color: #000;
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      color: #ffffff;
+      font-size: 1.5rem;
+    }
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+    nav a:hover {
+      color: var(--highlight);
+    }
+    .toggle {
+      background: var(--highlight);
+      color: #000;
+      padding: 0.5rem 1rem;
+      border: none;
+      margin-left: 1rem;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+    .hero h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      margin-top: 1rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .form-card {
+      background: var(--card);
+      padding: 2rem;
+      max-width: 600px;
+      margin: 2rem auto;
+      border-radius: 12px;
+    }
+    .form-card label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+    .form-card input,
+    .form-card select,
+    .form-card textarea {
+      width: 100%;
+      padding: 0.8rem;
+      margin-top: 0.5rem;
+      border: none;
+      border-radius: 6px;
+      background: #1c1c1c;
+      color: var(--text);
+    }
+    .form-card button {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: 1rem;
+      background-color: var(--highlight);
+      color: #000;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    #plan-output {
+      background: var(--card);
+      padding: 2rem;
+      max-width: 600px;
+      margin: 2rem auto;
+      border-radius: 12px;
+      white-space: pre-wrap;
+    }
+    footer {
+      background-color: #000;
+      color: #888;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+    }
+    table {
+      width: 100%;
+      margin-top: 1rem;
+      border-collapse: collapse;
+    }
+    table th,
+    table td {
+      padding: 0.8rem;
+      text-align: left;
+      border: 1px solid #ddd;
+    }
+    table th {
+      background-color: var(--highlight);
+      color: #000;
+    }
+    table td {
+      background-color: #1c1c1c;
+    }
+  </style>
 </head>
 <body>
-    <h2>Main Index</h2>
-    <button onclick="go_to_test()">Go to Test</button>
+  <header>
+    <h1>🏋️‍♂️ FormulateFit</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="contact.html">Contact</a>
+      <button class="toggle" onclick="toggleTheme()">Toggle Theme</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Formulate Your Fitness</h2>
+    <p>Create AI-personalized workout plans that adapt to your schedule, fitness level, and motivation style.</p>
+  </section>
+
+  <section class="form-card">
+    <form>
+      <!-- NEW: Ask for user's name -->
+      <label for="name">Your Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label for="goal">Main Goal</label>
+      <select id="goal">
+        <option>Lose Weight</option>
+        <option>Build Strength</option>
+      </select>
+
+      <label for="level">Fitness Level</label>
+      <select id="level">
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+      </select>
+
+      <label for="days">Workout Days Per Week</label>
+      <input type="number" id="days" placeholder="e.g., 3">
+
+      <label for="types">Preferred Workout Types</label>
+      <select id="types" multiple>
+        <option>Cardio</option>
+        <option>Strength</option>
+        <option>Core</option>
+        <option>Yoga</option>
+        <option>HIIT</option>
+        <option>Pilates</option>
+      </select>
+
+      <label for="reminder">Reminder Time</label>
+      <input type="time" id="reminder">
+
+      <label for="notes">Personal Notes (optional)</label>
+      <textarea id="notes" placeholder="Any personal notes (injuries, equipment, preferences)..."></textarea>
+
+      <button type="submit">Generate My Plan</button>
+    </form>
+  </section>
+
+  <div id="plan-output">
+    <!-- Workout plan results will be shown here dynamically -->
+  </div>
+
+  <footer>
+    © 2025 FormulateFit. All rights reserved.
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle('light');
+    }
+
+    document.querySelector("form").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const output = document.getElementById("plan-output");
+      const daysVal = document.getElementById("days").value;
+      const days = parseInt(daysVal, 10);
+      const name = document.getElementById("name").value.trim();
+
+      if (!name) {
+        output.textContent = "❌ Please enter your name.";
+        return;
+      }
+      if (isNaN(days) || days < 1) {
+        output.textContent = "❌ Please enter a valid number of workout days.";
+        return;
+      }
+
+      const payload = {
+        name_of_user: name,
+        goal: document.getElementById("goal").value,
+        fitness_level: document.getElementById("level").value,
+        workout_days: days,
+        notes: document.getElementById("notes").value || null
+      };
+
+      output.textContent = "⏳ Generating your plan…";
+
+      try {
+        const response = await fetch("/generate-plan", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        console.log("🔍 API result:", result);
+
+        if (!response.ok) {
+          output.textContent = `❌ Server error: ${result}`;
+          return;
+        }
+
+        const { data, encouragement } = result;
+
+        // Structured array: render table
+        if (Array.isArray(data) && data.length > 0) {
+          let html =
+            "<table>" +
+              "<tr><th>Day</th><th>Workout</th><th>Duration</th><th>Intensity</th></tr>";
+
+          data.forEach(day => {
+            html +=
+              "<tr>" +
+                `<td>${day.day}</td>` +
+                `<td>${day.workout}</td>` +
+                `<td>${day.duration}</td>` +
+                `<td>${day.intensity}</td>` +
+              "</tr>";
+          });
+          html += "</table>";
+
+          output.innerHTML = html;
+
+          if (encouragement) {
+            // include personalized encouragement
+            output.innerHTML +=
+              `<p style="margin-top:1rem;font-style:italic;">${encouragement.replace('Hello!', name)}</p>`;
+          }
+
+        // String with HTML: render via innerHTML
+        } else if (typeof data === "string" && data.trim()) {
+          output.innerHTML = data;
+          if (encouragement) {
+            output.innerHTML +=
+              `<p style="margin-top:1rem;font-style:italic;">${encouragement.replace('Hello!', name)}</p>`;
+          }
+
+        // Fallback
+        } else {
+          output.textContent = "❌ No workout plan found. Please try again.";
+        }
+
+      } catch (err) {
+        console.error("🛑 Fetch error:", err);
+        output.textContent = "❌ Something went wrong. Please try again.";
+      }
+    });
+  </script>
 </body>
 </html>

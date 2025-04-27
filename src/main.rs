@@ -1,57 +1,94 @@
-use std::error::Error;
-use actix_web::{post, web, App, HttpResponse, HttpServer, Responder};
-use the_cloud_collective::{OllamaClient, WorkoutRequest, WorkoutPlan, ScheduleResponse};
-use serde::{Deserialize, Serialize};
-use actix_files::Files;  
+use actix_web::{post, web, App, HttpResponse, HttpServer, Responder, middleware::Logger, http::header};
+use actix_cors::Cors;
+use actix_files::Files;
+use serde::Deserialize;
+
+// in Cargo.toml add:
+// actix-web = "4"
+// actix-files = "0.6"
+// actix-cors = "0.6"
+// env_logger = "0.9"
+// serde = { version = "1.0", features = ["derive"] }
+// the-cloud-collective = "…"  
+
 mod ollama_interface;
+use the_cloud_collective::WorkoutRequest;
 
-
-
-#[derive(Deserialize)]
-struct ScheduleRequest {
-    pub name_of_user: String,
-    pub type_of_schedule: String,
-    pub main_goal: String,
-    pub fitness_level: String,
-    pub workout_days: u32,
-    pub preferred_workout_types: String,
-    pub reminder_time: Option<String>,
-    pub personal_notes: Option<String>,
+#[derive(Deserialize, Debug)]
+struct GeneratePlanRequest {
+    name_of_user: String,
+    goal: String,
+    fitness_level: String,
+    workout_days: u32,
+    notes: Option<String>,
 }
 
+#[post("/generate-plan")]
+async fn generate_plan(data: web::Json<GeneratePlanRequest>) -> impl Responder {
+    // 1) Log incoming payload
+    println!("📥 /generate-plan called with: {:?}", &data);
 
-#[post("/testing_api")]
-async fn testing_api(data: web::Json<ScheduleRequest>) -> impl Responder {
-    // Example workout request
     let workout_request = WorkoutRequest {
         name_of_user: data.name_of_user.clone(),
-        main_goal: data.main_goal.clone(),
+        main_goal: data.goal.clone(),
         fitness_level: data.fitness_level.clone(),
-        workout_days: data.workout_days.clone(),
-        preferred_workout_types: vec![data.preferred_workout_types.clone()], // vec!["Cardio".to_string(), "Core".to_string()],
-        reminder_time: Some("7:00 AM".to_string()),
-        personal_notes: Some("I have a knee injury, need low-impact exercises".to_string()),
+        workout_days: data.workout_days,
+        preferred_workout_types: vec!["Cardio".to_string(), "Strength".to_string()],
+        reminder_time: None,
+        personal_notes: data.notes.clone(),
     };
 
-    // println!("{}",&data.name_of_user);
-
+    // 2) Talk to ollama
     match ollama_interface::talk_to_ollama(workout_request).await {
-        Ok(Some(plan)) => HttpResponse::Ok().json(ScheduleResponse { result: plan.schedule + &"\n\n" + &plan.encouragement}),
-        Err(_) => todo!(),
-        Ok(None) => todo!()
+        Ok(Some(plan)) => {
+            println!("✅ plan generated OK");
+            HttpResponse::Ok().json(serde_json::json!({
+                "data": plan.schedule,
+                "encouragement": plan.encouragement
+            }))
+        }
+        Err(e) => {
+            eprintln!("❌ Error generating plan: {:?}", e);
+            HttpResponse::InternalServerError()
+                .body(format!("Error generating plan: {:?}", e))
+        }
+        Ok(None) => {
+            eprintln!("⚠️ Ollama returned no plan");
+            HttpResponse::InternalServerError().body("No plan returned by Ollama.")
+        }
     }
 }
 
-
-
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
-    println!("Server running at http://localhost:50005");
+    // start logger
+    env_logger::init();
+    println!("🚀 Server running at http://localhost:50005");
+
     HttpServer::new(|| {
         App::new()
-            .service(testing_api)
-            .service(Files::new("/", "./frontend").index_file("test.html"))
-            })
+            .wrap(Logger::default())        // logs each request
+            .wrap(Cors::permissive())       // during dev allow all origins
+            .service(generate_plan)
+            // serve static frontend files
+            .service(Files::new("/", "./frontend").index_file("index.html"))
+            // pretty URL redirects
+            .route("/about", web::get().to(|| async {
+                HttpResponse::MovedPermanently()
+                    .append_header((header::LOCATION, "/about.html"))
+                    .finish()
+            }))
+            .route("/how-it-works", web::get().to(|| async {
+                HttpResponse::MovedPermanently()
+                    .append_header((header::LOCATION, "/how-it-works.html"))
+                    .finish()
+            }))
+            .route("/contact", web::get().to(|| async {
+                HttpResponse::MovedPermanently()
+                    .append_header((header::LOCATION, "/contact.html"))
+                    .finish()
+            }))
+    })
     .bind(("0.0.0.0", 50005))?
     .run()
     .await
