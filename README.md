@@ -1,93 +1,102 @@
-# TheCloudCollective
+# FormulateFit - Personalized Workout Planner
 
-Testing...
+## Project Overview
+FormulateFit is an AI-powered workout planner designed to generate personalized fitness plans for users. The application takes input from users regarding their personal fitness goals, limitations, available equipment, and workout preferences, and uses an open-source ML model to create a tailored workout schedule.
 
-## Getting started
+## Team Members
+- **Eric Ortega Rodriguez**
+- **Leonard Eshun**
+- **Meron Gedrago**
+- **Peter de Guzman**
+- **Zachary Fennie**
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+---
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Project Requirements
 
-## Add your files
+### 1. **Obtain Open Source ML Model**
+   - Select and acquire an open-source machine learning model capable of providing fitness-related inferences.
+   
+### 2. **Create Rust Web Service for Model Inferences**
+   - Develop a web service in Rust that serves the machine learning model to generate workout plans based on user input.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### 3. **Containerize Service and Deploy to Kubernetes**
+   - Containerize the Rust web service using Docker and deploy it on Kubernetes for scalability and reliability.
 
-```
-cd existing_repo
-git remote add origin https://gitlab.com/dukeaiml/ids721-spring2025/TheCloudCollective.git
-git branch -M main
-git push -uf origin main
-```
+### 4. **Implement CI/CD Pipeline**
+   - Set up a Continuous Integration and Continuous Deployment pipeline to automate testing, building, and deployment.
 
-## Integrate with your tools
+### 5. **Monitoring and Metrics**
+   - Implement system monitoring and metrics collection to track the health and performance of the service.
 
-- [ ] [Set up project integrations](https://gitlab.com/dukeaiml/ids721-spring2025/TheCloudCollective/-/settings/integrations)
+### 6. **Documentation and Demo Video**
+   - Thorough documentation of the project setup, deployment, and usage instructions.
+   - Create a demonstration video showcasing the system functionality, performance, and use case.
 
-## Collaborate with your team
+---
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+## How It Works
 
-## Test and Deploy
+FormulateFit allows users to enter their fitness profile, including details such as fitness level, specific goals, and available equipment. Once the form is submitted, the data is sent to an AI model that generates a personalized workout plan. The model response is then formatted and displayed for the user.
 
-Use the built-in continuous integration in GitLab.
+---
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## Tech Stack
 
-***
+- **Rust**: Used for the web service and machine learning model inference.
+- **Docker**: Used for containerization.
+- **Kubernetes**: For orchestrating the deployment and ensuring scalability.
+- **CI/CD**: Automated pipeline for continuous development.
+- **AWS CloudFormation**: For deploying cloud resources.
 
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+---
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+1. **Clone the repository**:
+    ```bash
+    git clone https://gitlab.com/dukeaiml/ids721-spring2025/TheCloudCollective
+    ```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+2. **Install dependencies**:
+    - Make sure you have Rust installed:
+    ```bash
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+    ```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+    - Install the required dependencies:
+    ```bash
+    cargo build
+    ```
+
+3. **Run the application**:
+    - Start the application with:
+    ```bash
+    cargo run
+    ```
+
+---
+
+## How to Use
+
+1. **Access the application** by visiting `http://localhost:50005`.
+2. **Fill out the form** with your fitness goals and preferences.
+3. **Submit the form** to generate your personalized workout plan.
+
+---
 
 ## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+We welcome contributions! If you’d like to contribute to this project, follow the steps below:
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+1. Fork this repository.
+2. Create a new branch (`git checkout -b feature-name`).
+3. Commit your changes (`git commit -am 'Add new feature'`).
+4. Push to the branch (`git push origin feature-name`).
+5. Create a new Pull Request.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+---
 
-## License
-For open source projects, say how it is licensed.
+**Powered by CloudFormation**: Eric Ortega Rodriguez, Leonard Eshun, Meron Gedrago, Peter de Guzman, and Zachary Fennie – Duke MIDS Class of 2026.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+---

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>FormulateFit – Home</title>
+  <title>FormulateFit – Personalized Workout Planner</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -10,14 +10,12 @@
       --text: #f2f2f2;
       --card: #111;
       --highlight: #facc15;
-      --link: #facc15;
     }
     body.light {
       --bg: #f9fafc;
       --text: #111;
       --card: #fff;
       --highlight: #154c79;
-      --link: #154c79;
     }
     * {
       margin: 0;
@@ -156,7 +154,6 @@
       <a href="about.html">About</a>
       <a href="how-it-works.html">How It Works</a>
       <a href="contact.html">Contact</a>
-      <button class="toggle" onclick="toggleTheme()">Toggle Theme</button>
     </nav>
   </header>
 
@@ -167,7 +164,6 @@
 
   <section class="form-card">
     <form>
-      <!-- NEW: Ask for user's name -->
       <label for="name">Your Name</label>
       <input type="text" id="name" placeholder="Enter your name" required>
 
@@ -175,6 +171,8 @@
       <select id="goal">
         <option>Lose Weight</option>
         <option>Build Strength</option>
+        <option>Improve Endurance</option>
+        <option>General Fitness</option>
       </select>
 
       <label for="level">Fitness Level</label>
@@ -203,6 +201,65 @@
       <label for="notes">Personal Notes (optional)</label>
       <textarea id="notes" placeholder="Any personal notes (injuries, equipment, preferences)..."></textarea>
 
+      <label for="training_for_event">Training for an Event?</label>
+      <select id="training_for_event">
+        <option value="">Select</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+
+      <div id="event-fields" style="display: none;">
+        <label for="event_name">Event Name</label>
+        <input type="text" id="event_name" placeholder="Enter Event Name">
+        <label for="event_date">Event Date</label>
+        <input type="date" id="event_date">
+      </div>
+
+      <label for="target_goal_date">Target Goal Date</label>
+      <input type="date" id="target_goal_date">
+
+      <label for="has_gym_access">Do you have gym access?</label>
+      <select id="has_gym_access">
+        <option value="">Select</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+
+      <label for="available_equipment">Available Equipment</label>
+      <input type="text" id="available_equipment" placeholder="E.g., dumbbells">
+
+      <label for="preferred_workout_types">Preferred Workout Types</label>
+      <select id="preferred_workout_types" multiple>
+        <option>Cardio</option>
+        <option>Strength</option>
+        <option>Core</option>
+        <option>Yoga</option>
+        <option>HIIT</option>
+      </select>
+
+      <label for="wants_diet_advice">Interested in Diet Advice?</label>
+      <select id="wants_diet_advice">
+        <option value="">Select</option>
+        <option value="yes">Yes</option>
+        <option value="no">No</option>
+      </select>
+
+      <div id="diet-fields" style="display: none;">
+        <label for="calorie_intake">Calorie Intake (if known)</label>
+        <input type="number" id="calorie_intake">
+
+        <label for="dietary_restrictions">Dietary Restrictions</label>
+        <select id="dietary_restrictions">
+          <option value="">Select</option>
+          <option value="none">None</option>
+          <option value="vegetarian">Vegetarian</option>
+          <option value="vegan">Vegan</option>
+          <option value="gluten_free">Gluten-Free</option>
+          <option value="dairy_free">Dairy-Free</option>
+          <option value="nut_free">Nut-Free</option>
+        </select>
+      </div>
+
       <button type="submit">Generate My Plan</button>
     </form>
   </section>
@@ -219,6 +276,14 @@
     function toggleTheme() {
       document.body.classList.toggle('light');
     }
+
+    document.getElementById('training_for_event').addEventListener('change', function () {
+      document.getElementById('event-fields').style.display = this.value === 'yes' ? 'block' : 'none';
+    });
+
+    document.getElementById('wants_diet_advice').addEventListener('change', function () {
+      document.getElementById('diet-fields').style.display = this.value === 'yes' ? 'block' : 'none';
+    });
 
     document.querySelector("form").addEventListener("submit", async function(e) {
       e.preventDefault();
@@ -242,7 +307,15 @@
         goal: document.getElementById("goal").value,
         fitness_level: document.getElementById("level").value,
         workout_days: days,
-        notes: document.getElementById("notes").value || null
+        notes: document.getElementById("notes").value || null,
+        event_name: document.getElementById("event_name").value || null,
+        event_date: document.getElementById("event_date").value || null,
+        target_goal_date: document.getElementById("target_goal_date").value,
+        has_gym_access: document.getElementById("has_gym_access").value,
+        available_equipment: document.getElementById("available_equipment").value || null,
+        wants_diet_advice: document.getElementById("wants_diet_advice").value,
+        calorie_intake: document.getElementById("calorie_intake").value || null,
+        dietary_restrictions: document.getElementById("dietary_restrictions").value || null,
       };
 
       output.textContent = "⏳ Generating your plan…";
@@ -284,20 +357,10 @@
           output.innerHTML = html;
 
           if (encouragement) {
-            // include personalized encouragement
             output.innerHTML +=
               `<p style="margin-top:1rem;font-style:italic;">${encouragement.replace('Hello!', name)}</p>`;
           }
 
-        // String with HTML: render via innerHTML
-        } else if (typeof data === "string" && data.trim()) {
-          output.innerHTML = data;
-          if (encouragement) {
-            output.innerHTML +=
-              `<p style="margin-top:1rem;font-style:italic;">${encouragement.replace('Hello!', name)}</p>`;
-          }
-
-        // Fallback
         } else {
           output.textContent = "❌ No workout plan found. Please try again.";
         }
@@ -308,5 +371,6 @@
       }
     });
   </script>
+
 </body>
 </html>

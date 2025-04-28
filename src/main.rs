@@ -3,14 +3,6 @@ use actix_cors::Cors;
 use actix_files::Files;
 use serde::Deserialize;
 
-// in Cargo.toml add:
-// actix-web = "4"
-// actix-files = "0.6"
-// actix-cors = "0.6"
-// env_logger = "0.9"
-// serde = { version = "1.0", features = ["derive"] }
-// the-cloud-collective = "…"  
-
 mod ollama_interface;
 use the_cloud_collective::WorkoutRequest;
 
@@ -21,11 +13,14 @@ struct GeneratePlanRequest {
     fitness_level: String,
     workout_days: u32,
     notes: Option<String>,
+    training_for_event: Option<String>, // Makeing sure it's in the request
+    event_name: Option<String>,          // Makiing sure to include in request
+    event_date: Option<String>,          // Making sure to include in request
+    target_goal_date: Option<String>,   // Making sure to include in request
 }
 
 #[post("/generate-plan")]
 async fn generate_plan(data: web::Json<GeneratePlanRequest>) -> impl Responder {
-    // 1) Log incoming payload
     println!("📥 /generate-plan called with: {:?}", &data);
 
     let workout_request = WorkoutRequest {
@@ -36,9 +31,12 @@ async fn generate_plan(data: web::Json<GeneratePlanRequest>) -> impl Responder {
         preferred_workout_types: vec!["Cardio".to_string(), "Strength".to_string()],
         reminder_time: None,
         personal_notes: data.notes.clone(),
+        training_for_event: data.training_for_event.as_ref().map(|s| s == "Yes"),
+        event_name: data.event_name.clone(),
+        event_date: data.event_date.clone(),
+        target_goal_date: data.target_goal_date.clone(),
     };
 
-    // 2) Talk to ollama
     match ollama_interface::talk_to_ollama(workout_request).await {
         Ok(Some(plan)) => {
             println!("✅ plan generated OK");

@@ -2,15 +2,10 @@ use reqwest::Client;
 use serde::{Deserialize, Serialize};
 use std::error::Error;
 
-
 #[derive(Serialize)]
 pub struct ScheduleResponse {
     pub result: String,
 }
-
-
-
-
 
 #[derive(Serialize)]
 struct GenerateRequest {
@@ -42,6 +37,10 @@ pub struct WorkoutRequest {
     pub preferred_workout_types: Vec<String>,
     pub reminder_time: Option<String>,
     pub personal_notes: Option<String>,
+    pub training_for_event: Option<bool>,
+    pub event_name: Option<String>,
+    pub event_date: Option<String>,
+    pub target_goal_date: Option<String>,
 }
 
 #[derive(Debug, Deserialize, Serialize)]
@@ -65,7 +64,7 @@ impl OllamaClient {
 
     async fn generate(&self, prompt: &str, model: &str) -> Result<String, Box<dyn Error>> {
         let url = format!("{}/api/generate", self.base_url);
-        
+
         let request = GenerateRequest {
             model: model.to_string(),
             prompt: prompt.to_string(),
@@ -105,6 +104,10 @@ Fitness Level: {}
 Workout Days Per Week: {}
 Preferred Workout Types: {}
 Personal Notes: {}
+Training for Event: {}
+Event Name: {}
+Event Date: {}
+Target Goal Date: {}
 
 Format your response EXACTLY as follows (use markdown table syntax for the schedule):
 
@@ -112,7 +115,7 @@ WORKOUT SCHEDULE:
 [Insert a 7-day weekly TABLE showing the workout plan with days as columns and details as rows. You MUST format the table as HTML TABLE with html TAG.]
 
 ENCOURAGEMENT:
-[Insert a motivational message tailored to their goal and fitness level and add his name to personalize it]
+[Insert a motivational message tailored to their goal and fitness level and add their name to personalize it]
 
 Important: Keep the table concise. Use headers: Day | Workout | Duration | Intensity
 "#,
@@ -121,20 +124,24 @@ Important: Keep the table concise. Use headers: Day | Workout | Duration | Inten
             request.fitness_level,
             request.workout_days,
             request.preferred_workout_types.join(", "),
-            request.personal_notes.as_deref().unwrap_or("None provided")
+            request.personal_notes.as_deref().unwrap_or("None provided"),
+            request.training_for_event.map(|b| if b { "Yes" } else { "No" }).unwrap_or("Not specified"),
+            request.event_name.as_deref().unwrap_or("Not specified"),
+            request.event_date.as_deref().unwrap_or("Not specified"),
+            request.target_goal_date.as_deref().unwrap_or("Not specified")
         );
 
         let response = self.generate(&prompt, "llama3.2:latest").await?;
-        
+
         // Parse the response into schedule and encouragement
         let parts: Vec<&str> = response.split("ENCOURAGEMENT:").collect();
-        
+
         let schedule = if parts.len() > 0 {
             parts[0].replace("WORKOUT SCHEDULE:", "").trim().to_string()
         } else {
             response.clone()
         };
-        
+
         let encouragement = if parts.len() > 1 {
             parts[1].trim().to_string()
         } else {

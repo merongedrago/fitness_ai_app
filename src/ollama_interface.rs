@@ -1,7 +1,6 @@
 use the_cloud_collective::{OllamaClient, WorkoutRequest, ScheduleResponse, WorkoutPlan};
 use std::error::Error;
 
-
 pub async fn talk_to_ollama(workout_request: WorkoutRequest) -> Result<Option<WorkoutPlan>, Box<dyn Error>> {
     let client = OllamaClient::new(None);
     

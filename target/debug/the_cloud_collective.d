@@ -1,0 +1,1 @@
+/Users/ericortega/cloud_computing/TheCloudCollective/target/debug/the_cloud_collective: /Users/ericortega/cloud_computing/TheCloudCollective/src/lib.rs /Users/ericortega/cloud_computing/TheCloudCollective/src/main.rs /Users/ericortega/cloud_computing/TheCloudCollective/src/ollama_interface.rs
