@@ -83,11 +83,11 @@ async fn main() -> std::io::Result<()> {
                     .append_header((header::LOCATION, "/how-it-works.html"))
                     .finish()
             }))
-            .route("/contact", web::get().to(|| async {
-                HttpResponse::MovedPermanently()
-                    .append_header((header::LOCATION, "/contact.html"))
-                    .finish()
-            }))
+            // .route("/contact", web::get().to(|| async {
+            //     HttpResponse::MovedPermanently()
+            //         .append_header((header::LOCATION, "/contact.html"))
+            //         .finish()
+            // }))
     })
     .bind(("0.0.0.0", 50005))?
     .run()
