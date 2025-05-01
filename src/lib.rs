@@ -96,6 +96,9 @@ impl OllamaClient {
         &self,
         request: &WorkoutRequest,
     ) -> Result<WorkoutPlan, Box<dyn Error>> {
+
+        println!("🗓️ Testing... ");
+
         let prompt = format!(
             r#"Generate a personalized workout plan based on the following information:
 Name: {}
@@ -123,7 +126,14 @@ Important: Keep the table concise. Use headers: Day | Workout | Duration | Inten
             request.personal_notes.as_deref().unwrap_or("None provided")
         );
 
+        println!("🗓️ Testing 2 ...");
+        println!("🗓️ Schedule: {:?}", prompt);
+
+
         let response = self.generate(&prompt, "llama3.2:latest").await?;
+
+        println!("🗓️ Schedule: {:?}", response);
+
 
         // Parse the response into schedule and encouragement
         let parts: Vec<&str> = response.split("ENCOURAGEMENT:").collect();

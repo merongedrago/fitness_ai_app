@@ -248,7 +248,7 @@
       output.textContent = "⏳ Generating your plan…";
 
       try {
-        const response = await fetch("/generate-plan", {
+        const response = await fetch("/generate_plan", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
@@ -262,7 +262,9 @@
           return;
         }
 
+        alert("back")
         const { data, encouragement } = result;
+        alert(data)
 
         // Structured array: render table
         if (Array.isArray(data) && data.length > 0) {

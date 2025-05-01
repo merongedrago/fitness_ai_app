@@ -1,39 +1,46 @@
-#################
-## build stage ##
-#################
-FROM messense/rust-musl-cross:x86_64-musl as builder
+# --- Builder stage ---
+FROM rust:1.81-slim AS builder
 
-WORKDIR /code
+# Install required build dependencies
+RUN apt-get update && apt-get install -y \
+    pkg-config \
+    libssl-dev \
+    build-essential \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 
-# Download crates-io index and fetch dependency code.
-# This step avoids needing to spend time on every build downloading the index
-# which can take a long time within the docker context. Docker will cache it.
-RUN USER=root cargo init
-COPY Cargo.toml Cargo.toml
-RUN cargo fetch
-
-# copy app files
-COPY src src
-
-# copy static files
-COPY static static
-
-# compile app
+    # Create a new empty shell project
+WORKDIR /app
+    
+    # Dependencies are copied separately to cache builds
+COPY Cargo.toml Cargo.lock ./
+RUN mkdir src && echo 'fn main() {}' > src/main.rs
+RUN cargo build --release && rm -r src
+    
+    # Now copy actual source code
+COPY . .
+    
+    # Build the actual app
 RUN cargo build --release
 
-## run stage ##
-###############
-FROM docker.io/rust:latest
-WORKDIR /app
-
-# copy server binary from build stage
-COPY --from=builder /code/target/x86_64-unknown-linux-musl/release/the_cloud_collective the_cloud_collective
-
-# copy static files
-COPY --from=builder /code/static static
-
-# indicate what port the server is running on
-EXPOSE 50505
-
-# run server
-CMD [ "/app/the_cloud_collective" ]
+    # --- Runtime stage ---
+FROM debian:bullseye-slim
+    
+    # Create a non-root user
+RUN useradd -m appuser
+    
+    # Copy the compiled binary from the builder
+COPY --from=builder /app/target/release/the_cloud_collective /usr/local/bin/the_cloud_collective
+    
+    # Set permissions
+RUN chown appuser:appuser /usr/local/bin/the_cloud_collective
+    
+    # Use non-root user to run the binary
+USER appuser
+    
+    # Expose the port used by actix-web
+EXPOSE 8080
+    
+    # Start the application
+CMD ["the_cloud_collective"]
+    

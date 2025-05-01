@@ -25,7 +25,7 @@ struct GeneratePlanRequest {
     notes: Option<String>,
 }
 
-#[post("/generate-plan")]
+#[post("/generate_plan")]
 async fn generate_plan(data: web::Json<GeneratePlanRequest>) -> impl Responder {
     // 1) Log incoming payload
     println!("📥 /generate-plan called with: {:?}", &data);
@@ -44,6 +44,8 @@ async fn generate_plan(data: web::Json<GeneratePlanRequest>) -> impl Responder {
     match ollama_interface::talk_to_ollama(workout_request).await {
         Ok(Some(plan)) => {
             println!("✅ plan generated OK");
+            println!("🗓️ Schedule: {:?}", plan.schedule);
+
             HttpResponse::Ok().json(serde_json::json!({
                 "data": plan.schedule,
                 "encouragement": plan.encouragement
