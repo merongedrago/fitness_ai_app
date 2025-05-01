@@ -1,1 +1,0 @@
-/Users/leonard/Library/CloudStorage/Dropbox/GitLab/TheCloudCollective/target/debug/the_cloud_collective: /Users/leonard/Library/CloudStorage/Dropbox/GitLab/TheCloudCollective/src/lib.rs /Users/leonard/Library/CloudStorage/Dropbox/GitLab/TheCloudCollective/src/main.rs /Users/leonard/Library/CloudStorage/Dropbox/GitLab/TheCloudCollective/src/ollama_interface.rs
