@@ -1,15 +1,16 @@
-use the_cloud_collective::{OllamaClient, WorkoutRequest, ScheduleResponse, WorkoutPlan};
 use std::error::Error;
+use the_cloud_collective::{OllamaClient, ScheduleResponse, WorkoutPlan, WorkoutRequest};
 
-
-pub async fn talk_to_ollama(workout_request: WorkoutRequest) -> Result<Option<WorkoutPlan>, Box<dyn Error>> {
+pub async fn talk_to_ollama(
+    workout_request: WorkoutRequest,
+) -> Result<Option<WorkoutPlan>, Box<dyn Error>> {
     let client = OllamaClient::new(None);
-    
+
     if !client.is_api_running().await {
         eprintln!("Error: Ollama API is not running");
         return Ok(None);
     }
-    
+
     match client.generate_workout_plan(&workout_request).await {
         Ok(plan) => Ok(Some(plan)),
         Err(e) => {

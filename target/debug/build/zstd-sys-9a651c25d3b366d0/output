@@ -1,5 +1,5 @@
 cargo:rerun-if-env-changed=ZSTD_SYS_USE_PKG_CONFIG
-OUT_DIR = Some(/Users/leonard/Library/CloudStorage/Dropbox/GitLab/TheCloudCollective/target/debug/build/zstd-sys-9a651c25d3b366d0/out)
+OUT_DIR = Some(/Users/pdeguz01/Documents/git/TheCloudCollective/target/debug/build/zstd-sys-9a651c25d3b366d0/out)
 OPT_LEVEL = Some(0)
 TARGET = Some(aarch64-apple-darwin)
 HOST = Some(aarch64-apple-darwin)
@@ -27,7 +27,7 @@ CFLAGS_aarch64_apple_darwin = None
 cargo:rerun-if-env-changed=CFLAGS_aarch64-apple-darwin
 CFLAGS_aarch64-apple-darwin = None
 CARGO_ENCODED_RUSTFLAGS = Some()
-OUT_DIR = Some(/Users/leonard/Library/CloudStorage/Dropbox/GitLab/TheCloudCollective/target/debug/build/zstd-sys-9a651c25d3b366d0/out)
+OUT_DIR = Some(/Users/pdeguz01/Documents/git/TheCloudCollective/target/debug/build/zstd-sys-9a651c25d3b366d0/out)
 cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
 cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
 CRATE_CC_NO_DEFAULTS = None
@@ -43,7 +43,7 @@ cargo:rerun-if-env-changed=CFLAGS_aarch64_apple_darwin
 CFLAGS_aarch64_apple_darwin = None
 cargo:rerun-if-env-changed=CFLAGS_aarch64-apple-darwin
 CFLAGS_aarch64-apple-darwin = None
-OUT_DIR = Some(/Users/leonard/Library/CloudStorage/Dropbox/GitLab/TheCloudCollective/target/debug/build/zstd-sys-9a651c25d3b366d0/out)
+OUT_DIR = Some(/Users/pdeguz01/Documents/git/TheCloudCollective/target/debug/build/zstd-sys-9a651c25d3b366d0/out)
 cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
 cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
 CRATE_CC_NO_DEFAULTS = None
@@ -59,7 +59,7 @@ cargo:rerun-if-env-changed=CFLAGS_aarch64_apple_darwin
 CFLAGS_aarch64_apple_darwin = None
 cargo:rerun-if-env-changed=CFLAGS_aarch64-apple-darwin
 CFLAGS_aarch64-apple-darwin = None
-OUT_DIR = Some(/Users/leonard/Library/CloudStorage/Dropbox/GitLab/TheCloudCollective/target/debug/build/zstd-sys-9a651c25d3b366d0/out)
+OUT_DIR = Some(/Users/pdeguz01/Documents/git/TheCloudCollective/target/debug/build/zstd-sys-9a651c25d3b366d0/out)
 cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
 cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
 CRATE_CC_NO_DEFAULTS = None
@@ -129,6 +129,6 @@ ARFLAGS_aarch64_apple_darwin = None
 cargo:rerun-if-env-changed=ARFLAGS_aarch64-apple-darwin
 ARFLAGS_aarch64-apple-darwin = None
 cargo:rustc-link-lib=static=zstd
-cargo:rustc-link-search=native=/Users/leonard/Library/CloudStorage/Dropbox/GitLab/TheCloudCollective/target/debug/build/zstd-sys-9a651c25d3b366d0/out
-cargo:root=/Users/leonard/Library/CloudStorage/Dropbox/GitLab/TheCloudCollective/target/debug/build/zstd-sys-9a651c25d3b366d0/out
-cargo:include=/Users/leonard/.cargo/registry/src/index.crates.io-6f17d22bba15001f/zstd-sys-2.0.15+zstd.1.5.7/zstd/lib
+cargo:rustc-link-search=native=/Users/pdeguz01/Documents/git/TheCloudCollective/target/debug/build/zstd-sys-9a651c25d3b366d0/out
+cargo:root=/Users/pdeguz01/Documents/git/TheCloudCollective/target/debug/build/zstd-sys-9a651c25d3b366d0/out
+cargo:include=/Users/pdeguz01/.cargo/registry/src/index.crates.io-6f17d22bba15001f/zstd-sys-2.0.15+zstd.1.5.7/zstd/lib
