@@ -1,6 +1,8 @@
-use actix_web::{post, web, App, HttpResponse, HttpServer, Responder, middleware::Logger, http::header};
 use actix_cors::Cors;
 use actix_files::Files;
+use actix_web::{
+    http::header, middleware::Logger, post, web, App, HttpResponse, HttpServer, Responder,
+};
 use serde::Deserialize;
 
 // in Cargo.toml add:
@@ -9,7 +11,7 @@ use serde::Deserialize;
 // actix-cors = "0.6"
 // env_logger = "0.9"
 // serde = { version = "1.0", features = ["derive"] }
-// the-cloud-collective = "…"  
+// the-cloud-collective = "…"
 
 mod ollama_interface;
 use the_cloud_collective::WorkoutRequest;
@@ -49,8 +51,7 @@ async fn generate_plan(data: web::Json<GeneratePlanRequest>) -> impl Responder {
         }
         Err(e) => {
             eprintln!("❌ Error generating plan: {:?}", e);
-            HttpResponse::InternalServerError()
-                .body(format!("Error generating plan: {:?}", e))
+            HttpResponse::InternalServerError().body(format!("Error generating plan: {:?}", e))
         }
         Ok(None) => {
             eprintln!("⚠️ Ollama returned no plan");
@@ -67,27 +68,33 @@ async fn main() -> std::io::Result<()> {
 
     HttpServer::new(|| {
         App::new()
-            .wrap(Logger::default())        // logs each request
-            .wrap(Cors::permissive())       // during dev allow all origins
+            .wrap(Logger::default()) // logs each request
+            .wrap(Cors::permissive()) // during dev allow all origins
             .service(generate_plan)
             // serve static frontend files
             .service(Files::new("/", "./frontend").index_file("index.html"))
             // pretty URL redirects
-            .route("/about", web::get().to(|| async {
-                HttpResponse::MovedPermanently()
-                    .append_header((header::LOCATION, "/about.html"))
-                    .finish()
-            }))
-            .route("/how-it-works", web::get().to(|| async {
-                HttpResponse::MovedPermanently()
-                    .append_header((header::LOCATION, "/how-it-works.html"))
-                    .finish()
-            }))
-            // .route("/contact", web::get().to(|| async {
-            //     HttpResponse::MovedPermanently()
-            //         .append_header((header::LOCATION, "/contact.html"))
-            //         .finish()
-            // }))
+            .route(
+                "/about",
+                web::get().to(|| async {
+                    HttpResponse::MovedPermanently()
+                        .append_header((header::LOCATION, "/about.html"))
+                        .finish()
+                }),
+            )
+            .route(
+                "/how-it-works",
+                web::get().to(|| async {
+                    HttpResponse::MovedPermanently()
+                        .append_header((header::LOCATION, "/how-it-works.html"))
+                        .finish()
+                }),
+            )
+        // .route("/contact", web::get().to(|| async {
+        //     HttpResponse::MovedPermanently()
+        //         .append_header((header::LOCATION, "/contact.html"))
+        //         .finish()
+        // }))
     })
     .bind(("0.0.0.0", 50005))?
     .run()

@@ -2,15 +2,10 @@ use reqwest::Client;
 use serde::{Deserialize, Serialize};
 use std::error::Error;
 
-
 #[derive(Serialize)]
 pub struct ScheduleResponse {
     pub result: String,
 }
-
-
-
-
 
 #[derive(Serialize)]
 struct GenerateRequest {
@@ -65,7 +60,7 @@ impl OllamaClient {
 
     async fn generate(&self, prompt: &str, model: &str) -> Result<String, Box<dyn Error>> {
         let url = format!("{}/api/generate", self.base_url);
-        
+
         let request = GenerateRequest {
             model: model.to_string(),
             prompt: prompt.to_string(),
@@ -77,7 +72,8 @@ impl OllamaClient {
             }),
         };
 
-        let response = self.client
+        let response = self
+            .client
             .post(&url)
             .json(&request)
             .send()
@@ -96,7 +92,10 @@ impl OllamaClient {
         }
     }
 
-    pub async fn generate_workout_plan(&self, request: &WorkoutRequest) -> Result<WorkoutPlan, Box<dyn Error>> {
+    pub async fn generate_workout_plan(
+        &self,
+        request: &WorkoutRequest,
+    ) -> Result<WorkoutPlan, Box<dyn Error>> {
         let prompt = format!(
             r#"Generate a personalized workout plan based on the following information:
 Name: {}
@@ -125,16 +124,16 @@ Important: Keep the table concise. Use headers: Day | Workout | Duration | Inten
         );
 
         let response = self.generate(&prompt, "llama3.2:latest").await?;
-        
+
         // Parse the response into schedule and encouragement
         let parts: Vec<&str> = response.split("ENCOURAGEMENT:").collect();
-        
+
         let schedule = if parts.len() > 0 {
             parts[0].replace("WORKOUT SCHEDULE:", "").trim().to_string()
         } else {
             response.clone()
         };
-        
+
         let encouragement = if parts.len() > 1 {
             parts[1].trim().to_string()
         } else {
