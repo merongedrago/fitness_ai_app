@@ -16,15 +16,13 @@ COPY static static
 # compile app
 RUN cargo build --release
 
-
-
 ###############
 ## run stage ##
 ###############
 FROM bitnami/minideb:bookworm
 WORKDIR /app
 # copy server binary from build stage
-COPY --from=builder /code/target/release/pdgs25_actixweb pdgs25_actixweb
+COPY --from=builder /code/target/release/the_cloud_collective the_cloud_collective
 # copy static files
 COPY --from=builder /code/static static
 # indicate what port the server is running on
@@ -33,4 +31,4 @@ EXPOSE 8080
 
 
 # Run the application
-CMD ["./pdgs25_actixweb"]
+CMD ["./the_cloud_collective"]

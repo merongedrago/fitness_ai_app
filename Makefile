@@ -28,6 +28,6 @@ build:
 	cargo build --release 
 
 deploy:
-	docker build --progress=plain -t cloudfinal .    
+	docker build --progress=plain -t the_cloud_collective .    
 
 all: format lint test 

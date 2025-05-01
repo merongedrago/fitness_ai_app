@@ -1,1 +1,1 @@
-/Users/leonard/Library/CloudStorage/Dropbox/GitLab/TheCloudCollective/target/debug/libthe_cloud_collective.rlib: /Users/leonard/Library/CloudStorage/Dropbox/GitLab/TheCloudCollective/src/lib.rs
+/Users/pdeguz01/Documents/git/TheCloudCollective/target/debug/libthe_cloud_collective.rlib: /Users/pdeguz01/Documents/git/TheCloudCollective/src/lib.rs

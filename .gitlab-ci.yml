@@ -38,5 +38,5 @@ build-test:
 #     - pip install awscli
 #     - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin $EC || exit 1  # Login to ECR (exit on failure)
 #     - make deploy 
-#     - docker tag cloudfinal:latest $ECR || exit 1   # Tag image (exit on failure)
+#     - docker tag the_cloud_collective:latest $ECR || exit 1   # Tag image (exit on failure)
 #     - docker push $ECR || exit 1    # Push image (exit on failure)
