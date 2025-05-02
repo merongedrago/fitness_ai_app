@@ -1,0 +1,58 @@
+stages:
+  - build-test
+  - deploy
+
+build-test:
+  image: ubuntu:latest
+  variables:
+    RUST_VERSION: "stable"
+    ZIG_VERSION: "0.10.0"
+    CARGO_LAMBDA_VERSION: "v1.0.3"
+  before_script:
+    - apt-get update -qy
+    - apt-get install -y curl jq wget xz-utils build-essential sudo gnupg software-properties-common
+    - apt-get update
+    - apt-get install -y pkg-config libssl-dev
+
+
+
+    
+  stage: build-test
+  script:
+    # Install Rust
+    - curl https://sh.rustup.rs -sSf | sh -s -- -y --default-toolchain $RUST_VERSION
+    - export PATH="$HOME/.cargo/bin:$PATH" 
+
+    # Install Zig
+    - wget https://ziglang.org/download/${ZIG_VERSION}/zig-linux-x86_64-${ZIG_VERSION}.tar.xz
+    - tar -xf zig-linux-x86_64-${ZIG_VERSION}.tar.xz  
+    - mv zig-linux-x86_64-${ZIG_VERSION}/* /usr/local/bin
+    - zig version
+
+    # Install Ollama
+    - curl -fsSL https://ollama.com/install.sh | sh
+
+    # Validate installs
+    - rustc --version
+    - ollama --version || echo "Ollama installed but not yet usable in headless CI (if error shown)"
+
+    # Run Make targets
+    - make lint 
+    - make format 
+    - make test 
+    - make build 
+
+deploy:
+  image: docker:stable
+  stage: deploy
+  services:
+    - docker:20.10.16-dind
+  needs: ["build-test"]
+  before_script:
+    - apk add --no-cache curl py3-pip make
+    - pip install awscli
+  script:
+    - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin $ECR
+    - make deploy  # assumes this builds and tags your Rust Docker image
+    - docker tag ids721_cloud:latest $ECR || exit 1 #Tagging image
+    - docker push $ECR
