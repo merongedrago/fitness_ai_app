@@ -1,13 +1,33 @@
-# FormulateFit from The Cloud Collective
+# FormulateFit — by The Cloud Collective
 
-FormulateFit creates structured, AI-personalized workout plans that help users train with confidence, clarity, and consistency—no matter their lifestyle. The application uses local LLM inference via Ollama to generate personalized fitness plans based on user preferences.
+FormulateFit creates structured, AI-personalized workout plans to help users train with confidence,clarity, and consistency, regardless matter their lifestyle. Our app leverages local LLM inference via Ollama to generate dynamic fitness plans tailored to each user’s unique goals, preferences, and availability.
 
-Built by The Cloud Collective:
-- Eric Ortega Rodriguez
-- Peter de Guzman
-- Meron Gedrago
-- Leonard Eshun
-- Zachary Fennie
+**Built by The Cloud Collective:**
+- Eric Ortega Rodriguez  
+- Peter de Guzman  
+- Meron Gedrago  
+- Leonard Eshun  
+- Zachary Fennie  
+
+---
+
+## Demo Video  
+> [adding link here once we finish]
+
+---
+
+## Motivation
+The goal of this project is to deploy an open-source LLM locally using a Rust-based web service, enabling the generation of structured workout plans tailored to user goals, preferences, and availability. Users can specify details such as their fitness focus (e.g., strength, cardio, flexibility), available days, and daily time commitment. Based on this input, the system produces a weekly workout schedule with personalized recommendations including exercise names, reps, durations, and rest periods.
+
+Throughout the project lifecycle, we aimed to containerize the service using Docker, deploy it via AWS ECS and Fargate. We implemented a GitLab CI/CD pipeline for continuous integration and delivery. We also configured system monitoring using AWS CloudWatch to track performance and resource usage. For a walkthrough of the system's functionality and architecture, please refer to the demo video mentioned above.
+
+## AWS ECR 
+![ECR Screenshot](ecr_repo.png)
+
+## Website Preview 
+![Website Preview 1](website_1.png)
+
+![Website Preview 2](website_2.png)
 
 ## Features
 
@@ -155,3 +175,10 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 3. Commit your changes (`git commit -m 'Add some amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
+
+
+## Conclusion 
+
+The FormulateFit project demonstrates how large language models can be harnessed to deliver personalized, dynamic fitness guidance through a clean and efficient Rust-based web service. By usingh Ollama for local inference, Actix Web for fast request handling, and AWS ECS for scalable deployment, the system achieves both performance and accessibility. Continuous integration with GitLab and real-time monitoring via CloudWatch ensure the service remains robust and maintainable over time.
+
+This project showcases how open-source LLMs can be integrated into health and wellness applications, empowering users to take control of their fitness journeys with AI-generated workout plans tailored to their unique needs. Whether for casual users or fitness enthusiasts, FormulateFit provides a seamless experience that adapts to lifestyles—not the other way around.
