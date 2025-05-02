@@ -11,8 +11,7 @@ FormulateFit creates structured, AI-personalized workout plans to help users tra
 
 ---
 
-## Demo Video  
-> [adding link here once we finish]
+## [Demo Video] (https://youtu.be/ADiO0HG6oh8)
 
 ---
 
