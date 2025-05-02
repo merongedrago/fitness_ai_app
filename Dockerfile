@@ -52,7 +52,7 @@ RUN chown appuser:appuser /usr/local/bin/the_cloud_collective
 USER appuser
     
 # Expose the port used by actix-web
-EXPOSE 50005
+EXPOSE 8080
     
 # Start the application
 CMD ["the_cloud_collective"]

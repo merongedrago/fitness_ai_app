@@ -28,6 +28,6 @@ build:
 	cargo build --release 
 
 deploy:
-	docker build --progress=plain -t the_cloud_collective .    
+	docker build --progress=plain -t ids721_cloud .    
 
 all: format lint test 
