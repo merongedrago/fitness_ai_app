@@ -1,46 +1,58 @@
 # --- Builder stage ---
-FROM rust:1.81-slim AS builder
+FROM rust:1.81-alpine AS builder
 
 # Install required build dependencies
-RUN apt-get update && apt-get install -y \
-    pkg-config \
-    libssl-dev \
-    build-essential \
+RUN apk update && apk add --no-cache \
+    pkgconfig \
+    openssl-dev \
+    build-base \
     ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
+    perl
 
-    # Create a new empty shell project
 WORKDIR /app
-    
-    # Dependencies are copied separately to cache builds
+
+# Dependencies are copied separately to cache builds
 COPY Cargo.toml Cargo.lock ./
 RUN mkdir src && echo 'fn main() {}' > src/main.rs
 RUN cargo build --release && rm -r src
-    
-    # Now copy actual source code
+
+# Now copy actual source code
 COPY . .
     
-    # Build the actual app
+# Build the actual app
 RUN cargo build --release
 
-    # --- Runtime stage ---
-FROM debian:bullseye-slim
+# --- Runtime stage ---
+FROM rust:1.81-alpine
+
+# Install OpenSSL (required by Actix)
+RUN apk add --no-cache \
+    libssl3 \
+    openssl \
+    ca-certificates
+
+# Create a non-root user
+RUN adduser -D appuser
     
-    # Create a non-root user
-RUN useradd -m appuser
-    
-    # Copy the compiled binary from the builder
+# Copy the compiled binary from the builder
 COPY --from=builder /app/target/release/the_cloud_collective /usr/local/bin/the_cloud_collective
-    
-    # Set permissions
+
+COPY --from=builder /app/frontend /frontend
+COPY --from=builder /app/src /src
+
+
+# IMPORTANT: Copy the required shared libraries
+# COPY --from=builder /usr/lib/libssl.so* /usr/lib/
+# COPY --from=builder /usr/lib/libcrypto.so* /usr/lib/
+
+# Set permissions
 RUN chown appuser:appuser /usr/local/bin/the_cloud_collective
     
-    # Use non-root user to run the binary
+# Use non-root user to run the binary
 USER appuser
     
-    # Expose the port used by actix-web
+# Expose the port used by actix-web
 EXPOSE 8080
     
-    # Start the application
+# Start the application
 CMD ["the_cloud_collective"]
-    

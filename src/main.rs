@@ -64,7 +64,7 @@ async fn generate_plan(data: web::Json<GeneratePlanRequest>) -> impl Responder {
 async fn main() -> std::io::Result<()> {
     // start logger
     env_logger::init();
-    println!("🚀 Server running at http://localhost:50005");
+    println!("🚀 Server running at http://localhost:8080");
 
     HttpServer::new(|| {
         App::new()
@@ -96,7 +96,7 @@ async fn main() -> std::io::Result<()> {
         //         .finish()
         // }))
     })
-    .bind(("0.0.0.0", 50005))?
+    .bind(("0.0.0.0", 8080))?
     .run()
     .await
 }
