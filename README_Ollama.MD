@@ -1,3 +1,6 @@
+# Remove?
+
+
 # my_llama - AI Workout Plan Generator
 
 A Rust-based client for generating personalized workout plans using Ollama and Llama 3.2.
