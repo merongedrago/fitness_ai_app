@@ -54,4 +54,5 @@ deploy:
   script:
     - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin $ECR
     - make deploy  # assumes this builds and tags your Rust Docker image
+    - docker tag ids721_cloud:latest $ECR || exit 1 #Tagging image
     - docker push $ECR
