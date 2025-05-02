@@ -1,5 +1,5 @@
 use std::error::Error;
-use the_cloud_collective::{OllamaClient, ScheduleResponse, WorkoutPlan, WorkoutRequest};
+use the_cloud_collective::{OllamaClient, WorkoutPlan, WorkoutRequest};
 
 pub async fn talk_to_ollama(
     workout_request: WorkoutRequest,

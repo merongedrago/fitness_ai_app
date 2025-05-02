@@ -1,7 +1,7 @@
 use actix_cors::Cors;
 use actix_files::Files;
 use actix_web::{
-    http::header, middleware::Logger, post, web, App, HttpResponse, HttpServer, Responder,
+    http::header, middleware::Logger, get, post, web, App, HttpResponse, HttpServer, Responder,
 };
 use serde::Deserialize;
 
@@ -24,6 +24,13 @@ struct GeneratePlanRequest {
     workout_days: u32,
     notes: Option<String>,
 }
+
+
+#[get("/health")]
+async fn health() -> impl Responder {
+    HttpResponse::Ok().body("OK")
+}
+
 
 #[post("/generate-plan")]
 async fn generate_plan(data: web::Json<GeneratePlanRequest>) -> impl Responder {
@@ -60,17 +67,26 @@ async fn generate_plan(data: web::Json<GeneratePlanRequest>) -> impl Responder {
     }
 }
 
+// #[actix_web::main]
+// async fn main() -> std::io::Result<()> {
+//     HttpServer::new(|| {
+//         App::new()
+//             .service(health)
+//     })
+
+// }
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
     // start logger
     env_logger::init();
-    println!("🚀 Server running at http://localhost:8080");
+    println!("🚀 Server running at http://localhost:50005");
 
     HttpServer::new(|| {
         App::new()
             .wrap(Logger::default()) // logs each request
             .wrap(Cors::permissive()) // during dev allow all origins
             .service(generate_plan)
+            .service(health)
             // serve static frontend files
             .service(Files::new("/", "./frontend").index_file("index.html"))
             // pretty URL redirects
@@ -96,7 +112,7 @@ async fn main() -> std::io::Result<()> {
         //         .finish()
         // }))
     })
-    .bind(("0.0.0.0", 8080))?
+    .bind(("0.0.0.0", 50005))?
     .run()
     .await
 }
